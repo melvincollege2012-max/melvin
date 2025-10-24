@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liste du carnet</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 80%;
+      max-width: 600px;
+      background-color: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 12px 15px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+    }
+    th {
+      background-color: #007bff;
+      color: white;
+    }
+    tr:hover {
+      background-color: #f5f5f5;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #007bff;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <h1>📋 Liste du carnet</h1>
+  <table id="listeTable">
+    <thead>
+      <tr>
+        <th>Numéro de page</th>
+        <th>Mots associés</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <button onclick="window.location.href='index.html'">⬅️ Retour</button>
+
+  <script>
+    const carnet = JSON.parse(localStorage.getItem("carnet")) || {};
+    const tableBody = document.querySelector("#listeTable tbody");
+
+    // Regrouper les mots par page
+    const pages = {};
+    for (const [mot, page] of Object.entries(carnet)) {
+      if (!pages[page]) pages[page] = [];
+      pages[page].push(mot);
+    }
+
+    // Trier les pages
+    const pagesTriees = Object.keys(pages).sort((a, b) => a - b);
+
+    // Remplir le tableau
+    pagesTriees.forEach(page => {
+      const row = document.createElement("tr");
+      const cellPage = document.createElement("td");
+      const cellMots = document.createElement("td");
+
+      cellPage.textContent = page;
+      cellMots.textContent = pages[page].join(", ");
+
+      row.appendChild(cellPage);
+      row.appendChild(cellMots);
+      tableBody.appendChild(row);
+    });
+  </script>
+</body>
+</html>
